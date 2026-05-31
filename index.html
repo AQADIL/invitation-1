@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Эксклюзивное Приглашение</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-gold: #b76e79;
+            --silver: #c0c0c0;
+            --champagne: #F7E7CE;
+            --dark-text: #2c2c2c;
+            --light-text: #5f5f5f;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow-soft: 0 10px 40px rgba(183, 110, 121, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: #1a1a1a;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-text);
+            overflow-x: hidden;
+        }
+
+        .app {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #fcfaf8;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        /* Анимированный фон (Сверкающие частицы) */
+        .ambient-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #ffffff 0%, #fcfaf8 100%);
+            z-index: 0; pointer-events: none;
+        }
+        .ambient-bg::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3; animation: shimmer 20s linear infinite;
+        }
+        @keyframes shimmer { 0% { background-position: 0 0; } 100% { background-position: 500px 500px; } }
+
+        h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; text-align: center; }
+
+        /* Универсальный класс Глассморфизма */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 35px 25px;
+            margin: 20px;
+            position: relative;
+            z-index: 2;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Анимации при скролле */
+        .reveal { opacity: 0; transform: translateY(50px) scale(0.98); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0) scale(1); }
+
+        /* HERO Section */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: linear-gradient(to bottom, rgba(252, 250, 248, 0.1), #fcfaf8), 
+                        url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800&auto=format&fit=crop') center/cover;
+            background-attachment: fixed; /* Параллакс */
+            position: relative; z-index: 1;
+        }
+        .hero h1 { font-size: 4rem; color: #fff; line-height: 1; text-shadow: 0 4px 15px rgba(0,0,0,0.3); margin-bottom: 10px; }
+        .subtitle { color: #fff; letter-spacing: 3px; font-weight: 300; font-size: 1rem; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+
+        /* Плеер */
+        .vinyl-btn {
+            position: fixed; bottom: 30px; right: 20px; z-index: 100;
+            width: 55px; height: 55px; background: #fff; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 10px 30px rgba(183, 110, 121, 0.4);
+            font-size: 1.5rem; cursor: pointer; border: 2px solid var(--champagne);
+            animation: spin 5s linear infinite; transition: transform 0.3s;
+        }
+        .vinyl-btn:active { transform: scale(0.9); }
+        .vinyl-btn.paused { animation: none; filter: grayscale(100%); }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Календарь */
+        .calendar-wrap { text-align: center; }
+        .calendar { width: 100%; margin-top: 20px; border-collapse: separate; border-spacing: 5px; }
+        .calendar th { font-weight: 500; color: var(--light-text); font-size: 0.85rem; padding-bottom: 10px; }
+        .calendar td { padding: 10px 0; font-size: 1.1rem; }
+        .heart-mark {
+            display: inline-block; width: 40px; height: 40px; line-height: 40px;
+            background: linear-gradient(135deg, var(--rose-gold), #e0a9af);
+            color: white; border-radius: 50%; box-shadow: 0 4px 15px rgba(183, 110, 121, 0.5);
+            animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+        /* Дресс-код */
+        .dress-code-colors { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+        .color-blob {
+            width: 45px; height: 45px; border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.5), 0 5px 15px rgba(0,0,0,0.1);
+            animation: morph 8s ease-in-out infinite alternate; cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .color-blob:active { transform: scale(1.2); }
+        @keyframes morph { 0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; } 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; } }
+
+        /* ИЗЮМИНКА: Опрос по алкоголю */
+        .poll-item { margin-bottom: 20px; position: relative; }
+        .poll-label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.95rem; margin-bottom: 8px; z-index: 2; position: relative; }
+        .poll-bar {
+            height: 45px; background: rgba(255,255,255,0.8); border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.05); overflow: hidden; position: relative; cursor: pointer;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02); transition: transform 0.2s;
+        }
+        .poll-bar:active { transform: scale(0.98); }
+        .poll-fill {
+            height: 100%; width: 0%; border-radius: 12px;
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: absolute; top: 0; left: 0;
+        }
+        .fill-wine { background: linear-gradient(90deg, #fff, #722F37); }
+        .fill-whiskey { background: linear-gradient(90deg, #fff, #D4AF37); }
+        .fill-water { background: linear-gradient(90deg, #fff, #89CFF0); }
+        
+        .poll-text-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: space-between; padding: 0 15px;
+            font-weight: 600; font-size: 0.9rem; pointer-events: none;
+        }
+        .poll-percent { opacity: 0; transition: opacity 0.5s; font-weight: bold; }
+        .voted .poll-percent { opacity: 1; }
+        
+        /* Анимация иконки при клике */
+        @keyframes clink { 0% { transform: rotate(0deg); } 25% { transform: rotate(-15deg); } 50% { transform: rotate(15deg); } 100% { transform: rotate(0deg); } }
+        .anim-clink { animation: clink 0.5s ease; }
+
+        /* Кнопки Навигации и Такси */
+        .btn-action {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%; padding: 18px; border-radius: 16px; font-weight: 600; font-size: 1rem;
+            text-decoration: none; border: none; margin-top: 15px; cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-2gis { background: #B1E15A; color: #3A5B15; box-shadow: 0 6px 20px rgba(177, 225, 90, 0.4); }
+        .btn-taxi { background: #FFCC00; color: #000; box-shadow: 0 6px 20px rgba(255, 204, 0, 0.3); }
+        .btn-action:active { transform: translateY(2px); box-shadow: none; }
+
+        /* Галерея (Сетка) */
+        .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 25px; }
+        .gal-img { width: 100%; height: 160px; object-fit: cover; border-radius: 16px; transition: transform 0.3s; }
+        .gal-img:active { transform: scale(0.95); }
+        .gal-large { grid-column: span 2; height: 220px; }
+
+        /* Форма RSVP */
+        .input-modern {
+            width: 100%; padding: 16px; margin-bottom: 15px; border: 1px solid var(--glass-border);
+            border-radius: 12px; background: rgba(255,255,255,0.7); font-family: inherit; font-size: 1rem;
+            outline: none; transition: border-color 0.3s;
+        }
+        .input-modern:focus { border-color: var(--rose-gold); background: #fff; }
+        textarea.input-modern { resize: none; height: 100px; }
+
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <div class="ambient-bg"></div>
+
+    <!-- Аудио Плеер -->
+    <div class="vinyl-btn paused" id="musicToggle">💿</div>
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 1. Hero Экран -->
+    <header class="hero">
+        <h1 class="reveal">Алихан<br>&<br>Аружан</h1>
+        <p class="subtitle reveal" style="transition-delay: 0.2s;">15 Августа 2026</p>
+    </header>
+
+    <!-- 2. Приглашение и Календарь -->
+    <section class="glass reveal">
+        <h2 style="font-size: 2.2rem; color: var(--rose-gold); margin-bottom: 10px;">Приглашение</h2>
+        <p style="text-align: center; line-height: 1.6; font-size: 0.95rem;">Мы приглашаем вас разделить с нами самый важный день — день создания нашей семьи. Будем безмерно рады видеть вас среди наших гостей!</p>
+        
+        <div class="calendar-wrap">
+            <table class="calendar">
+                <tr><th>ПН</th><th>ВТ</th><th>СР</th><th>ЧТ</th><th>ПТ</th><th>СБ</th><th>ВС</th></tr>
+                <tr><td></td><td></td><td></td><td></td><td></td><td>1</td><td>2</td></tr>
+                <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+                <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td><span class="heart-mark">15</span></td><td>16</td></tr>
+                <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- 3. Дресс-код (Интерактивный) -->
+    <section class="glass reveal">
+        <h2 style="font-size: 2rem;">Dress Code</h2>
+        <p style="text-align: center; margin-top: 10px; font-size: 0.9rem;">Мы очень старались над стилем торжества. Поддержите нас, выбрав наряды в этих оттенках:</p>
+        <div class="dress-code-colors">
+            <div class="color-blob" style="background: #2C3531;" onclick="alert('Глубокий изумрудный/строгий черный')"></div>
+            <div class="color-blob" style="background: var(--rose-gold);" onclick="alert('Нежно-розовый / Пудровый')"></div>
+            <div class="color-blob" style="background: #F4F0EC;" onclick="alert('Светлый беж / Жемчужный')"></div>
+            <div class="color-blob" style="background: var(--silver);" onclick="alert('Серебряный акцент')"></div>
+        </div>
+        <p style="text-align: center; font-size: 0.75rem; color: var(--light-text); margin-top: 10px;">*нажмите на цвет</p>
+    </section>
+
+    <!-- 4. ИЗЮМИНКА: Барная карта (Опрос) -->
+    <section class="glass reveal" id="barPoll">
+        <h2 style="font-size: 2rem; color: var(--rose-gold); margin-bottom: 20px;">Барная карта</h2>
+        <p style="text-align: center; margin-bottom: 20px; font-size: 0.9rem;">Что вы предпочитаете из напитков? Помогите нам составить идеальное меню.</p>
+        
+        <div class="poll-item" onclick="vote(this, 55, 'fill-wine')">
+            <div class="poll-bar">
+                <div class="poll-fill fill-wine"></div>
+                <div class="poll-text-overlay">
+                    <span class="poll-icon">🍷 Вино / Шампанское</span>
+                    <span class="poll-percent">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="poll-item" onclick="vote(this, 30, 'fill-whiskey')">
+            <div class="poll-bar">
+                <div class="poll-fill fill-whiskey"></div>
+                <div class="poll-text-overlay">
+                    <span class="poll-icon">🥃 Виски / Коньяк</span>
+                    <span class="poll-percent">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="poll-item" onclick="vote(this, 15, 'fill-water')">
+            <div class="poll-bar">
+                <div class="poll-fill fill-water"></div>
+                <div class="poll-text-overlay">
+                    <span class="poll-icon">🧃 Безалкогольные</span>
+                    <span class="poll-percent">0%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Галерея (С новым фото из Pinterest) -->
+    <section class="glass reveal">
+        <h2 style="font-size: 2rem; margin-bottom: 10px;">Моменты</h2>
+        <div class="gallery">
+            <!-- Твоя ссылка на Пин -->
+            <img src="https://i.pinimg.com/236x/73/f6/2e/73f62e7709f9c31f83479d7f74e29758.jpg" class="gal-img gal-large" alt="Pinterest Inspo" style="object-position: center 20%;">
+            <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=400&auto=format&fit=crop" class="gal-img" alt="Rings">
+            <img src="https://thumbs.dreamstime.com/b/michelangelo-227654995.jpg" class="gal-img" alt="Hands">
+        </div>
+    </section>
+
+    <!-- 6. Локация и забота о гостях -->
+    <section class="glass reveal">
+        <h2 style="font-size: 2rem; color: var(--rose-gold);">Локация</h2>
+        <p style="text-align: center; margin-top: 10px; font-weight: 500;">Ресторан "Салтанат Сарайы"<br><span style="font-weight: 300; font-size: 0.9rem;">г. Астана, пр. Кабанбай батыра, 1</span></p>
+        
+        <!-- Кнопка 2GIS -->
+        <a href="https://2gis.kz/astana/search/Салтанат%20Сарайы" target="_blank" class="btn-action btn-2gis">
+            📍 Открыть в 2GIS
+        </a>
+        
+        <!-- Кнопка Яндекс Такси (Забота о старших) -->
+        <a href="https://go.yandex/route" target="_blank" class="btn-action btn-taxi">
+            🚖 Заказать Яндекс Такси
+        </a>
+
+        <!-- Связь с координатором -->
+        <a href="https://wa.me/77000000000" target="_blank" class="btn-action" style="background: #25D366; color: white;">
+            💬 Написать координатору
+        </a>
+    </section>
+
+    <!-- 7. RSVP и Книга пожеланий -->
+    <section class="glass reveal" style="margin-bottom: 100px;">
+        <h2 style="font-size: 2rem; margin-bottom: 20px;">Анкета гостя</h2>
+        
+        <input type="text" class="input-modern" placeholder="Ваше Имя и Фамилия">
+        <input type="number" class="input-modern" placeholder="Количество персон" min="1" max="10">
+        <textarea class="input-modern" placeholder="Напишите пару теплых слов (по желанию)..."></textarea>
+        
+        <button id="submitBtn" style="width: 100%; padding: 18px; background: var(--dark-text); color: white; border: none; border-radius: 12px; font-family: 'Montserrat'; font-weight: 600; font-size: 1.1rem; cursor: pointer; transition: background 0.3s;">
+            ОТПРАВИТЬ ОТВЕТ
+        </button>
+    </section>
+
+</div>
+
+<script>
+    // 1. Плавное появление блоков при скролле (Intersection Observer)
+    const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 2. Аудио плеер
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicToggle');
+    let isPlaying = false;
+
+    musicBtn.addEventListener('click', () => {
+        if (isPlaying) { bgMusic.pause(); musicBtn.classList.add('paused'); } 
+        else { bgMusic.play(); musicBtn.classList.remove('paused'); }
+        isPlaying = !isPlaying;
+    });
+
+    // 3. Интерактивный Бар (Магия с анимацией)
+    let hasVoted = false;
+    function vote(element, targetPercent, fillClass) {
+        if (hasVoted) return;
+        hasVoted = true;
+
+        const section = document.getElementById('barPoll');
+        section.classList.add('voted');
+
+        // Анимация иконки выбранного напитка
+        const icon = element.querySelector('.poll-icon');
+        icon.classList.add('anim-clink');
+
+        const allItems = section.querySelectorAll('.poll-item');
+        allItems.forEach(item => {
+            const fill = item.querySelector('.poll-fill');
+            const pctText = item.querySelector('.poll-percent');
+            
+            // Вытаскиваем процент из onclick атрибута
+            const match = item.getAttribute('onclick').match(/\d+/);
+            const percent = match ? parseInt(match[0]) : 0;
+
+            // Запускаем заливку
+            setTimeout(() => { fill.style.width = percent + '%'; }, 100);
+
+            // Счетчик процентов
+            let current = 0;
+            const counter = setInterval(() => {
+                if (current >= percent) {
+                    clearInterval(counter);
+                    pctText.innerText = percent + '%';
+                } else {
+                    current++;
+                    pctText.innerText = current + '%';
+                }
+            }, 25);
+        });
+    }
+
+    // 4. Кнопка отправки формы
+    document.getElementById('submitBtn').addEventListener('click', function() {
+        this.innerText = 'ОТВЕТ ПРИНЯТ. СПАСИБО! 🤍';
+        this.style.background = 'var(--rose-gold)';
+        this.style.pointerEvents = 'none'; // Отключаем повторный клик
+    });
+</script>
+</body>
+</html>
